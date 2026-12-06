@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 92" width="300" height="92">
+  <g fill="none" stroke="#d9b77e" stroke-width="2.2" stroke-linecap="round">
+    <path d="M150 6 C150 14 150 20 150 26"/>
+    <path d="M150 12 C143 8 138 8 134 10 C139 14 144 15 150 14"/>
+    <path d="M150 12 C157 8 162 8 166 10 C161 14 156 15 150 14"/>
+    <path d="M150 21 C144 18 140 18 137 20 C141 23 145 23 150 22"/>
+    <path d="M150 21 C156 18 160 18 163 20 C159 23 155 23 150 22"/>
+  </g>
+  <text x="150" y="70" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" letter-spacing="10" fill="#f6f1e7">JIDE</text>
+  <text x="150" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="4" fill="#d9b77e">ЭТНО-КОФЕЙНЯ · АҚТӨБЕ</text>
+</svg>
