@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guest Guide · The Dune House Hotel (demo)</title>
+<meta name="description" content="Digital guest guide demo: in-room dining, spa, transfers, Wi-Fi and hotel info from a QR code in the room.">
+<meta property="og:title" content="Digital Guest Guide — hotel demo">
+<meta property="og:description" content="Scan the QR in the room: in-room dining, spa, transfers, Wi-Fi, late check-out. EN / العربية.">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c0a;--card:#181512;--card2:#211d18;--line:#2e2822;--ink:#f3ece2;--mute:#a89d8f;--gold:#c9a46a;--gold2:#e7cf9f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;max-width:520px;margin:0 auto;padding-bottom:110px}
+[dir=rtl] body,[dir=rtl] button{font-family:Tajawal,Manrope,sans-serif}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hero{position:relative;padding:22px 20px 26px;background:radial-gradient(120% 80% at 80% 0%,#4a3520 0%,transparent 60%),linear-gradient(180deg,#22180f,#0e0c0a);border-bottom:1px solid var(--line);overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;border:1px solid #c9a46a33}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{letter-spacing:.32em;font-size:11px;color:var(--gold2);text-transform:uppercase}
+.lang{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--gold2)}
+.hello{margin-top:34px;font-size:15px;color:var(--mute)}
+.hero h1{font-size:44px;line-height:1.02;margin-top:6px}
+.hero h1 i{color:var(--gold)}
+.room{display:inline-flex;gap:8px;margin-top:16px;font-size:13px;background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.room b{color:var(--gold2)}
+.wifi{margin:18px 16px 0;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.wifi .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#c9a46a1a;color:var(--gold)}
+.wifi small{color:var(--mute);font-size:12px;display:block}
+.wifi .copy{margin-inline-start:auto;font-size:12px;color:var(--gold2);border:1px solid #c9a46a55;border-radius:99px;padding:7px 12px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:14px 16px;background:linear-gradient(var(--bg) 75%,transparent);scrollbar-width:none}
+.tabs button{white-space:nowrap;padding:9px 15px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.tabs button.on{background:var(--gold);color:#1a120a;border-color:var(--gold);font-weight:600}
+section{display:none;padding:0 16px}section.on{display:block}
+h2{font-size:30px;margin:8px 0 4px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:14px}
+.cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.item{display:flex;gap:14px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+.ph{flex:none;width:78px;height:78px;border-radius:14px;display:grid;place-items:center;font-size:30px}
+.item h3{font-size:15px;font-weight:600}
+.item p{color:var(--mute);font-size:12.5px;margin:3px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--gold2);font-weight:600}
+.add{width:34px;height:34px;border-radius:50%;border:1px solid #c9a46a66;color:var(--gold2);font-size:20px;line-height:1}
+.qty{display:flex;align-items:center;gap:10px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:start}
+.tile .e{font-size:26px}.tile h3{font-size:14.5px;margin-top:10px;font-weight:600}.tile p{font-size:12px;color:var(--mute);margin-top:2px}
+.tile .price{font-size:13px;display:block;margin-top:8px}
+.big{grid-column:1/-1;background:linear-gradient(135deg,#3a2814,#181512);border-color:#c9a46a44}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border:0}.info span{color:var(--mute)}
+.place{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.place .ph{width:64px;height:64px}
+.place h3{font-size:14.5px}.place p{font-size:12px;color:var(--mute)}
+.book{margin-inline-start:auto;font-size:12px;color:#1a120a;background:var(--gold);border-radius:99px;padding:8px 12px;font-weight:600;white-space:nowrap}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:calc(100% - 32px);max-width:488px;display:none;align-items:center;justify-content:space-between;background:var(--gold);color:#1a120a;border-radius:18px;padding:14px 18px;font-weight:600;box-shadow:0 12px 40px #000a;z-index:9}
+.bar.on{display:flex}
+.bar small{display:block;font-weight:500;opacity:.75;font-size:12px}
+.chat{position:fixed;inset-inline-end:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px #0008;z-index:8}
+.bar.on~.chat{bottom:92px}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);transition:.35s;background:var(--card2);border:1px solid #c9a46a55;border-radius:14px;padding:12px 16px;font-size:13px;z-index:20;width:calc(100% - 32px);max-width:460px;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+footer{text-align:center;color:#6e655a;font-size:11.5px;margin:36px 16px 0;letter-spacing:.04em}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><div class="logo">The Dune House</div><button class="lang" id="lang">العربية</button></div>
+  <p class="hello" data-t="hello">Good evening, welcome to Dubai</p>
+  <h1 class="serif" data-t="title">Your stay,<br><i>one tap away</i></h1>
+  <div class="room"><span data-t="room">Room</span> <b id="rn">1204</b> · <span data-t="co">Check-out 12:00</span></div>
+</header>
+
+<div class="wifi">
+  <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
+  <div><small>Wi-Fi · DuneHouse_Guest</small><b>desert2026</b></div>
+  <button class="copy" id="cp" data-t="copy">Copy</button>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="on" data-s="dine" data-t="tDine">In-Room Dining</button>
+  <button data-s="svc" data-t="tSvc">Services</button>
+  <button data-s="exp" data-t="tExp">Explore Dubai</button>
+  <button data-s="info" data-t="tInfo">Hotel Info</button>
+</nav>
+
+<section id="dine" class="on">
+  <h2 class="serif" data-t="dineH">In-Room Dining</h2>
+  <p class="sub" data-t="dineS">Served 24/7 · delivered in 30–40 min · prices in AED incl. VAT</p>
+  <div id="menu"></div>
+</section>
+
+<section id="svc">
+  <h2 class="serif" data-t="svcH">Guest Services</h2>
+  <p class="sub" data-t="svcS">Request anything — the front desk confirms in minutes.</p>
+  <div class="svc" id="svcs"></div>
+</section>
+
+<section id="exp">
+  <h2 class="serif" data-t="expH">Explore Dubai</h2>
+  <p class="sub" data-t="expS">Curated by our concierge · hotel guest prices</p>
+  <div id="places"></div>
+</section>
+
+<section id="info">
+  <h2 class="serif" data-t="infoH">Hotel Info</h2>
+  <p class="sub" data-t="infoS">Everything you need during your stay.</p>
+  <div class="info" id="inf"></div>
+</section>
+
+<footer>Demo digital guest guide · fictional hotel · made by <a href="https://wa.me/77773202845">DIAL Project</a></footer>
+
+<div class="bar" id="bar"><div><span id="bc">0 items</span><small data-t="toRoom">Order to your room</small></div><button id="send"><span data-t="send">Send order</span> · <span id="bt">0</span> AED</button></div>
+<button class="chat" id="chat" aria-label="Chat with reception"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></button>
+<div class="toast" id="toast"></div>
+
+<script>
+const T={en:{},ar:{hello:"مساء الخير، أهلاً بكم في دبي",title:"إقامتكم<br><i>بلمسة واحدة</i>",room:"غرفة",co:"المغادرة 12:00",copy:"نسخ",tDine:"طعام الغرف",tSvc:"الخدمات",tExp:"استكشف دبي",tInfo:"معلومات الفندق",dineH:"طعام الغرف",dineS:"على مدار الساعة · التوصيل خلال 30–40 دقيقة · الأسعار بالدرهم شاملة الضريبة",svcH:"خدمات الضيوف",svcS:"اطلب ما تشاء — يؤكد الاستقبال خلال دقائق",expH:"استكشف دبي",expS:"مختارة من الكونسيرج · أسعار خاصة للنزلاء",infoH:"معلومات الفندق",infoS:"كل ما تحتاجه خلال إقامتك",toRoom:"الطلب إلى غرفتك",send:"إرسال الطلب"}};
+document.querySelectorAll("[data-t]").forEach(e=>T.en[e.dataset.t]=e.innerHTML);
+let L="en";
+const M=[
+ ["Breakfast","الإفطار",[["Arabic Breakfast","فطور عربي","Foul, hummus, labneh, falafel, za'atar manakish","🫓",65,"#3b2a17"],["Shakshuka","شكشوكة","Eggs in spiced tomato, feta, sourdough","🍳",48,"#41200f"],["Avocado Toast","توست الأفوكادو","Poached egg, chili, dukkah","🥑",44,"#22301a"]]],
+ ["All Day","طوال اليوم",[["Wagyu Burger","برجر واغيو","Truffle mayo, aged cheddar, fries","🍔",92,"#3a2410"],["Chicken Machboos","مجبوس دجاج","Emirati spiced rice, dakkous","🍗",78,"#3d2a12"],["Caesar Salad","سلطة سيزر","Grilled chicken, parmesan, croutons","🥗",56,"#1f2e1b"],["Margherita Pizza","بيتزا مارغريتا","Buffalo mozzarella, basil","🍕",62,"#40190f"]]],
+ ["Desserts & Drinks","حلويات ومشروبات",[["Kunafa","كنافة","Warm, with pistachio & rose syrup","🍮",38,"#3f2a0e"],["Karak Chai","شاي كرك","Pot for two","☕",22,"#2c1d10"],["Fresh Juice","عصير طازج","Orange, mango or watermelon","🍹",28,"#3e2c0b"]]]];
+const S=[["🧖","Spa & Massage","السبا والمساج","60 min Balinese massage","from 390 AED",1],["🚘","Airport Transfer","توصيل المطار","Lexus ES · DXB / DWC","from 180 AED"],["🕐","Late Check-out","مغادرة متأخرة","Until 16:00, subject to availability","150 AED"],["🧺","Laundry","غسيل الملابس","Same-day, pickup from room","per item"],["🧹","Housekeeping","تنظيف الغرفة","Towels, cleaning, turndown","free"],["🛏️","Extra Pillow / Crib","وسادة / سرير أطفال","Delivered to your room","free"],["🍾","Room Celebration","احتفال في الغرفة","Cake, flowers & balloons","from 450 AED"]];
+const P=[["🏙️","Burj Khalifa · At the Top","برج خليفة","Levels 124–125, skip-the-line","169 AED","#1d2a3a"],["🏜️","Desert Safari","سفاري الصحراء","Dune bashing, BBQ dinner, show","220 AED","#3e2a12"],["⛵","Marina Yacht Cruise","رحلة يخت","2 hours, sunset","from 450 AED","#132a33"],["🕌","Old Dubai & Souks","دبي القديمة","Abra ride, gold & spice souk","120 AED","#36240f"]];
+const I=[["Breakfast","07:00 – 11:00 · Saffron, L1"],["Pool & Gym","06:00 – 22:00 · Rooftop"],["Check-out","12:00 · late on request"],["Reception","Dial 0 · 24/7"],["Parking","Valet, free for guests"],["Metro","Mall of the Emirates · 6 min walk"],["Emergency","Dial 999 · reception 0"]];
+const cart={};let flat=[];
+const $=id=>document.getElementById(id);
+function render(){
+ const a=L=="ar";flat=[];
+ $("menu").innerHTML=M.map(([c,ca,it])=>`<div class="cat">${a?ca:c}</div>`+it.map(i=>{const k=flat.push(i)-1,q=cart[k]||0;return `<div class="item"><div class="ph" style="background:${i[5]}">${i[3]}</div><div style="flex:1"><h3>${a?i[1]:i[0]}</h3><p>${i[2]}</p><div class="row"><span class="price">${i[4]} AED</span>${q?`<span class="qty"><button class="add" onclick="ch(${k},-1)">−</button>${q}<button class="add" onclick="ch(${k},1)">+</button></span>`:`<button class="add" onclick="ch(${k},1)">+</button>`}</div></div></div>`}).join("")).join("");
+ $("svcs").innerHTML=S.map(s=>`<button class="tile ${s[5]?"big":""}" onclick="req('${s[1]}')"><div class="e">${s[0]}</div><h3>${a?s[2]:s[1]}</h3><p>${s[3]}</p><span class="price">${s[4]}</span></button>`).join("");
+ $("places").innerHTML=P.map(p=>`<div class="place"><div class="ph" style="background:${p[5]}">${p[0]}</div><div><h3>${a?p[2]:p[1]}</h3><p>${p[3]}</p><p class="price">${p[4]}</p></div><button class="book" onclick="req('${p[1]}')">${a?"احجز":"Book"}</button></div>`).join("");
+ $("inf").innerHTML=I.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+ let n=0,t=0;for(const k in cart){n+=cart[k];t+=cart[k]*flat[k][4]}
+ $("bar").classList.toggle("on",n>0);$("bc").textContent=n+(a?" عنصر":n==1?" item":" items");$("bt").textContent=t;
+}
+function ch(k,d){cart[k]=Math.max(0,(cart[k]||0)+d);if(!cart[k])delete cart[k];render()}
+function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(window._t);window._t=setTimeout(()=>$("toast").classList.remove("on"),2600)}
+function req(n){toast(`Demo: "${n}" request would go to reception via WhatsApp for room ${$("rn").textContent}.`)}
+$("send").onclick=()=>{toast(`Demo: order would go to the kitchen for room ${$("rn").textContent}. Nothing was sent.`);for(const k in cart)delete cart[k];render()};
+$("chat").onclick=()=>toast("Demo: opens a WhatsApp chat with reception.");
+$("cp").onclick=()=>{navigator.clipboard?.writeText("desert2026");toast(L=="ar"?"تم نسخ كلمة المرور":"Wi-Fi password copied")};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".tabs button,section").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.s).classList.add("on");window.scrollTo({top:$("tabs").offsetTop,behavior:"smooth"})};
+$("lang").onclick=()=>{L=L=="en"?"ar":"en";document.documentElement.dir=L=="ar"?"rtl":"ltr";document.documentElement.lang=L;$("lang").textContent=L=="ar"?"English":"العربية";document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=T[L][e.dataset.t]||T.en[e.dataset.t]);render()};
+const r=new URLSearchParams(location.search).get("room");if(r&&/^\d{1,5}$/.test(r))$("rn").textContent=r;
+render();
+</script>
+</body>
+</html>
